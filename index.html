@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maryam Siddiqui — Graphic Designer & AI Creative</title>
+<meta name="description" content="Maryam Siddiqui — Graphic Designer, Canva Expert, and AI Image & Video Creator. Branding, social media design, presentations, and AI-powered visuals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" onerror="this.onerror=null;">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/3.4.1/tailwind.min.js"></script>
+<style>
+  :root{
+    --bg:#0b0a1a;
+    --bg-soft:#12102a;
+    --surface: rgba(255,255,255,0.06);
+    --surface-strong: rgba(255,255,255,0.10);
+    --border: rgba(255,255,255,0.12);
+    --text:#f4f2ff;
+    --text-dim:#b6b0d6;
+    --purple:#8b5cf6;
+    --blue:#4f7cff;
+    --cyan:#22d3ee;
+    --pink:#f472b6;
+    --orange:#fb923c;
+  }
+  html.light{
+    --bg:#fff7fb;
+    --bg-soft:#f4edff;
+    --surface: rgba(255,255,255,0.60);
+    --surface-strong: rgba(255,255,255,0.80);
+    --border: rgba(120,60,200,0.16);
+    --text:#181229;
+    --text-dim:#5c5480;
+  }
+  html.light .blob{opacity:.55 !important;}
+  html.light body{background:linear-gradient(180deg,#fff7fb 0%, #f4edff 40%, #eef6ff 100%);}
+  html.light .social-btn{background:rgba(255,255,255,0.7);}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    overflow-x:hidden;
+    transition:background .4s ease, color .4s ease;
+  }
+  .font-display{font-family:'Clash Display','Space Grotesk',sans-serif;}
+  .font-mono{font-family:'Space Grotesk',monospace;}
+
+  ::selection{background:var(--pink); color:#fff;}
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--purple),var(--pink)); border-radius:10px;}
+
+  /* Glass */
+  .glass{
+    background:var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border:1px solid var(--border);
+  }
+  .glass-strong{
+    background:var(--surface-strong);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border:1px solid var(--border);
+  }
+
+  /* Gradient text */
+  .grad-text{
+    background:linear-gradient(90deg,var(--purple),var(--pink) 40%,var(--orange) 70%,var(--cyan));
+    background-size:200% auto;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:gradShift 6s ease infinite;
+  }
+  @keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+  /* Animated gradient border */
+  .grad-border{position:relative; border-radius:1.25rem;}
+  .grad-border::before{
+    content:''; position:absolute; inset:0; border-radius:inherit; padding:1.5px;
+    background:linear-gradient(120deg,var(--purple),var(--cyan),var(--pink),var(--orange));
+    background-size:300% 300%;
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    animation:borderMove 5s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes borderMove{0%{background-position:0% 0%}100%{background-position:300% 300%}}
+
+  /* Blobs */
+  .blob{position:absolute; filter:blur(70px); opacity:.55; border-radius:9999px; pointer-events:none; mix-blend-mode:normal;}
+  html.light .blob{opacity:.35;}
+  @keyframes floatBlob1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.15)}66%{transform:translate(-30px,50px) scale(.95)}}
+  @keyframes floatBlob2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-70px,60px) scale(1.2)}}
+  @keyframes floatBlob3{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,40px) scale(1.1)}}
+
+  /* Floating elements */
+  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  .float{animation:floatY 5s ease-in-out infinite;}
+  .float-delay{animation:floatY 5s ease-in-out infinite; animation-delay:1.2s;}
+  .float-delay2{animation:floatY 6s ease-in-out infinite; animation-delay:2.4s;}
+
+  /* Reveal on scroll */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* Cursor glow */
+  #cursorGlow{
+    position:fixed; width:420px; height:420px; border-radius:9999px; pointer-events:none; z-index:0;
+    background:radial-gradient(circle, rgba(139,92,246,0.18), rgba(244,114,182,0.10) 40%, transparent 70%);
+    transform:translate(-50%,-50%); transition:opacity .3s ease;
+  }
+
+  /* Buttons */
+  .btn-grad{
+    background:linear-gradient(90deg,var(--purple),var(--pink),var(--orange));
+    background-size:200% auto;
+    transition:background-position .5s ease, transform .2s ease;
+  }
+  .btn-grad:hover{background-position:100% center; transform:translateY(-2px);}
+
+  /* Card hover */
+  .card-hover{transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;}
+  .card-hover:hover{transform:translateY(-6px); box-shadow:0 20px 50px -20px rgba(139,92,246,0.45);}
+
+  /* Progress bar */
+  #scrollProgress{position:fixed; top:0; left:0; height:3px; z-index:60; background:linear-gradient(90deg,var(--purple),var(--cyan),var(--pink),var(--orange)); width:0%;}
+
+  /* Loader */
+  #loader{position:fixed; inset:0; z-index:100; background:var(--bg); display:flex; align-items:center; justify-content:center; transition:opacity .6s ease, visibility .6s ease;}
+
+  /* skill/portfolio filter buttons */
+  .filter-btn.active{color:#fff; background:linear-gradient(90deg,var(--purple),var(--pink));}
+
+  /* Testimonial track */
+  .test-track{transition:transform .6s cubic-bezier(.65,0,.35,1);}
+
+  input:focus, textarea:focus, button:focus-visible, a:focus-visible{outline:2px solid var(--cyan); outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+  }
+
+  .masonry{columns:1; column-gap:1.25rem;}
+  @media(min-width:640px){.masonry{columns:2;}}
+  @media(min-width:1024px){.masonry{columns:3;}}
+  .masonry > div{break-inside:avoid; margin-bottom:1.25rem;}
+
+  .typed-cursor{display:inline-block; width:3px; background:var(--cyan); margin-left:4px; animation:blink 1s step-start infinite;}
+  @keyframes blink{50%{opacity:0}}
+</style>
+</head>
+<body class="relative">
+
+<!-- Loader -->
+<div id="loader">
+  <div class="flex flex-col items-center gap-4">
+    <div class="w-14 h-14 rounded-full border-2 border-transparent" style="border-top-color:var(--purple); border-right-color:var(--pink); animation:spin 0.9s linear infinite;"></div>
+    <p class="font-mono text-sm tracking-widest" style="color:var(--text-dim);">LOADING PORTFOLIO</p>
+  </div>
+</div>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+
+<div id="cursorGlow" class="hidden md:block"></div>
+<div id="scrollProgress"></div>
+
+<!-- NAV -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+    <a href="#home" class="font-display text-xl font-semibold tracking-tight">Maryam<span class="grad-text">.</span></a>
+    <div class="hidden lg:flex items-center gap-8 font-medium text-sm">
+      <a href="#about" class="nav-link hover:opacity-70 transition">About</a>
+      <a href="#skills" class="nav-link hover:opacity-70 transition">Skills</a>
+      <a href="#services" class="nav-link hover:opacity-70 transition">Services</a>
+      <a href="#portfolio" class="nav-link hover:opacity-70 transition">Portfolio</a>
+      <a href="#testimonials" class="nav-link hover:opacity-70 transition">Testimonials</a>
+      <a href="#contact" class="nav-link hover:opacity-70 transition">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <button id="themeToggle" aria-label="Toggle dark and light mode" class="w-10 h-10 rounded-full glass flex items-center justify-center text-lg">🌙</button>
+      <a href="#contact" class="hidden sm:inline-flex btn-grad text-white text-sm font-semibold px-5 py-2.5 rounded-full">Hire Me</a>
+      <button id="menuToggle" aria-label="Open menu" class="lg:hidden w-10 h-10 rounded-full glass flex items-center justify-center">☰</button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="hidden lg:hidden glass-strong mx-4 rounded-2xl mb-3 px-6 py-5 flex flex-col gap-4 font-medium">
+    <a href="#about" class="mob-link">About</a>
+    <a href="#skills" class="mob-link">Skills</a>
+    <a href="#services" class="mob-link">Services</a>
+    <a href="#portfolio" class="mob-link">Portfolio</a>
+    <a href="#testimonials" class="mob-link">Testimonials</a>
+    <a href="#contact" class="mob-link">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
+  <div class="blob w-[420px] h-[420px] bg-purple-500 -top-20 -left-20" style="background:var(--purple); animation:floatBlob1 14s ease-in-out infinite;"></div>
+  <div class="blob w-[380px] h-[380px] -bottom-24 right-0" style="background:var(--cyan); animation:floatBlob2 16s ease-in-out infinite;"></div>
+  <div class="blob w-[300px] h-[300px] top-1/3 right-1/4" style="background:var(--pink); animation:floatBlob3 12s ease-in-out infinite;"></div>
+  <div class="blob w-[260px] h-[260px] bottom-10 left-1/3" style="background:var(--orange); animation:floatBlob1 18s ease-in-out infinite reverse;"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-16 items-center w-full">
+    <div class="reveal in">
+      <p class="font-mono text-sm tracking-[0.3em] uppercase mb-4" style="color:var(--cyan);">Hi, I'm Maryam Siddiqui</p>
+      <h1 class="font-display text-4xl sm:text-6xl font-semibold leading-[1.05] mb-6">
+        <span class="grad-text">Graphic Designer,</span><br>
+        Canva Expert &<br>
+        <span id="typed" class="grad-text"></span><span class="typed-cursor">&nbsp;</span>
+      </h1>
+      <p class="text-lg max-w-xl mb-8" style="color:var(--text-dim);">
+        I create stunning graphics, social media content, AI-generated images, branding, presentations, YouTube thumbnails, and AI-powered videos that help businesses stand out.
+      </p>
+      <div class="flex flex-wrap gap-4 mb-12">
+        <a href="#portfolio" class="btn-grad text-white font-semibold px-7 py-3.5 rounded-full">View Portfolio</a>
+        <a href="#contact" class="glass font-semibold px-7 py-3.5 rounded-full hover:bg-white/10 transition">Hire Me</a>
+        <a href="#" id="downloadCv" class="font-semibold px-7 py-3.5 rounded-full border" style="border-color:var(--border);">Download CV</a>
+      </div>
+      <div class="flex gap-10 font-display">
+        <div><span class="counter text-3xl font-semibold" data-target="120">0</span><span class="text-3xl font-semibold">+</span><p class="text-xs mt-1" style="color:var(--text-dim);">Projects Done</p></div>
+        <div><span class="counter text-3xl font-semibold" data-target="60">0</span><span class="text-3xl font-semibold">+</span><p class="text-xs mt-1" style="color:var(--text-dim);">Happy Clients</p></div>
+        <div><span class="counter text-3xl font-semibold" data-target="4">0</span><span class="text-3xl font-semibold">yr</span><p class="text-xs mt-1" style="color:var(--text-dim);">Experience</p></div>
+      </div>
+    </div>
+
+    <div class="relative reveal in hidden lg:block h-[520px]">
+      <div class="grad-border glass absolute w-64 h-72 top-6 right-10 rounded-[1.75rem] p-6 float">
+        <div class="w-full h-full rounded-2xl flex flex-col justify-between" style="background:linear-gradient(145deg,var(--purple),var(--pink));">
+          <p class="text-white/80 text-xs font-mono p-4">CANVA_PROJECT.fig</p>
+          <div class="p-4 flex gap-2 flex-wrap">
+            <span class="w-8 h-8 rounded-full bg-white/30"></span>
+            <span class="w-8 h-8 rounded-full bg-white/50"></span>
+            <span class="w-8 h-8 rounded-full bg-white/70"></span>
+          </div>
+        </div>
+      </div>
+      <div class="grad-border glass absolute w-56 h-40 bottom-16 left-0 rounded-[1.5rem] p-5 float-delay">
+        <p class="font-mono text-xs mb-3" style="color:var(--text-dim);">AI IMAGE GEN</p>
+        <div class="grid grid-cols-3 gap-1.5">
+          <span class="aspect-square rounded-lg" style="background:var(--cyan);"></span>
+          <span class="aspect-square rounded-lg" style="background:var(--orange);"></span>
+          <span class="aspect-square rounded-lg" style="background:var(--pink);"></span>
+          <span class="aspect-square rounded-lg" style="background:var(--purple);"></span>
+          <span class="aspect-square rounded-lg" style="background:var(--blue);"></span>
+          <span class="aspect-square rounded-lg" style="background:var(--cyan);"></span>
+        </div>
+      </div>
+      <div class="grad-border glass absolute w-48 h-48 bottom-0 right-4 rounded-full flex items-center justify-center float-delay2">
+        <span class="text-5xl">🎨</span>
+      </div>
+      <div class="glass absolute w-32 h-16 top-1/2 left-6 rounded-2xl flex items-center justify-center font-mono text-xs float" style="color:var(--text-dim);">✨ AI Video</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="relative py-28 px-5 sm:px-8">
+  <div class="max-w-5xl mx-auto text-center reveal">
+    <p class="font-mono text-sm tracking-[0.3em] uppercase mb-4" style="color:var(--pink);">About Me</p>
+    <h2 class="font-display text-3xl sm:text-5xl font-semibold mb-8">Visual storytelling, <span class="grad-text">powered by AI creativity</span></h2>
+    <p class="text-lg max-w-3xl mx-auto" style="color:var(--text-dim);">
+      I'm a professional designer passionate about visual storytelling, branding, and social media marketing. Blending traditional design craft with AI-powered tools, I help businesses turn ideas into graphics, videos, and campaigns that actually get noticed — fast, polished, and on-brand every time.
+    </p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="relative py-24 px-5 sm:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="font-mono text-sm tracking-[0.3em] uppercase mb-4" style="color:var(--cyan);">Toolkit</p>
+      <h2 class="font-display text-3xl sm:text-5xl font-semibold">Skills that <span class="grad-text">bring ideas to life</span></h2>
+    </div>
+    <div id="skillsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="relative py-24 px-5 sm:px-8" style="background:var(--bg-soft);">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="font-mono text-sm tracking-[0.3em] uppercase mb-4" style="color:var(--orange);">Services</p>
+      <h2 class="font-display text-3xl sm:text-5xl font-semibold">What I can <span class="grad-text">create for you</span></h2>
+    </div>
+    <div id="servicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="relative py-24 px-5 sm:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-10 reveal">
+      <p class="font-mono text-sm tracking-[0.3em] uppercase mb-4" style="color:var(--pink);">Portfolio</p>
+      <h2 class="font-display text-3xl sm:text-5xl font-semibold mb-8">Selected <span class="grad-text">work</span></h2>
+      <div class="max-w-sm mx-auto relative mb-8">
+        <input id="projectSearch" type="text" placeholder="Search projects..." class="w-full glass rounded-full px-5 py-3 text-sm bg-transparent" style="color:var(--text);">
+      </div>
+      <div id="filterBar" class="flex flex-wrap justify-center gap-2"></div>
+    </div>
+    <div id="portfolioGrid" class="masonry"></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE ME -->
+<section class="relative py-24 px-5 sm:px-8" style="background:var(--bg-soft);">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="font-mono text-sm tracking-[0.3em] uppercase mb-4" style="color:var(--cyan);">Why Choose Me</p>
+      <h2 class="font-display text-3xl sm:text-5xl font-semibold">Design that <span class="grad-text">delivers results</span></h2>
+    </div>
+    <div id="whyGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="relative py-24 px-5 sm:px-8 overflow-hidden">
+  <div class="max-w-4xl mx-auto text-center mb-14 reveal">
+    <p class="font-mono text-sm tracking-[0.3em] uppercase mb-4" style="color:var(--orange);">Testimonials</p>
+    <h2 class="font-display text-3xl sm:text-5xl font-semibold">Clients <span class="grad-text">love the results</span></h2>
+  </div>
+  <div class="max-w-2xl mx-auto relative reveal">
+    <div class="overflow-hidden rounded-[1.75rem]">
+      <div id="testTrack" class="test-track flex"></div>
+    </div>
+    <div class="flex justify-center gap-2 mt-6" id="testDots"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="relative py-28 px-5 sm:px-8">
+  <div class="max-w-6xl mx-auto grad-border glass rounded-[2rem] p-8 sm:p-14 grid lg:grid-cols-2 gap-12 reveal">
+    <div>
+      <p class="font-mono text-sm tracking-[0.3em] uppercase mb-4" style="color:var(--pink);">Contact</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold mb-5">Let's create something <span class="grad-text">brilliant</span></h2>
+      <p class="mb-8" style="color:var(--text-dim);">Have a project in mind? Tell me about it and I'll get back to you within 24 hours.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+        <a href="#" class="social-btn" aria-label="Behance">Be</a>
+        <a href="#" class="social-btn" aria-label="Instagram">Ig</a>
+        <a href="mailto:hello@maryamsiddiqui.design" class="social-btn" aria-label="Email">✉</a>
+        <a href="#" class="social-btn" aria-label="WhatsApp">Wa</a>
+      </div>
+    </div>
+    <form id="contactForm" class="flex flex-col gap-4" novalidate>
+      <div>
+        <input id="cName" type="text" placeholder="Your name" class="w-full glass rounded-xl px-5 py-3.5 bg-transparent text-sm" style="color:var(--text);">
+        <p class="err text-xs text-pink-400 mt-1 hidden" data-for="cName">Please enter your name.</p>
+      </div>
+      <div>
+        <input id="cEmail" type="email" placeholder="Your email" class="w-full glass rounded-xl px-5 py-3.5 bg-transparent text-sm" style="color:var(--text);">
+        <p class="err text-xs text-pink-400 mt-1 hidden" data-for="cEmail">Please enter a valid email.</p>
+      </div>
+      <div>
+        <textarea id="cMsg" rows="4" placeholder="Tell me about your project" class="w-full glass rounded-xl px-5 py-3.5 bg-transparent text-sm" style="color:var(--text);"></textarea>
+        <p class="err text-xs text-pink-400 mt-1 hidden" data-for="cMsg">Please enter a short message.</p>
+      </div>
+      <button type="submit" class="btn-grad text-white font-semibold px-7 py-3.5 rounded-full">Send Message</button>
+      <p id="formSuccess" class="text-sm hidden" style="color:var(--cyan);">✓ Thanks! Your message has been sent.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative py-12 px-5 sm:px-8 text-center overflow-hidden">
+  <div class="blob w-[300px] h-[300px] left-1/2 -translate-x-1/2 bottom-0" style="background:linear-gradient(90deg,var(--purple),var(--pink)); opacity:.25;"></div>
+  <p class="relative font-display text-lg mb-2">Maryam<span class="grad-text">.</span></p>
+  <p class="relative text-sm" style="color:var(--text-dim);">Designed &amp; Developed by Maryam Siddiqui © 2026</p>
+</footer>
+
+<!-- Lightbox / Project Modal -->
+<div id="modalOverlay" class="fixed inset-0 z-[70] hidden items-center justify-center p-4" style="background:rgba(0,0,0,0.7);">
+  <div class="glass-strong rounded-[1.75rem] max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative">
+    <button id="modalClose" class="absolute top-4 right-4 w-9 h-9 rounded-full glass flex items-center justify-center">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Back to top -->
+<button id="backToTop" aria-label="Back to top" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full btn-grad text-white shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">↑</button>
+
+<script>
+document.documentElement.classList.add('dark-init');
+
+/* ---------- Loader ---------- */
+window.addEventListener('load', () => {
+  const loader = document.getElementById('loader');
+  setTimeout(()=>{ loader.style.opacity='0'; loader.style.visibility='hidden'; }, 500);
+});
+
+/* ---------- Theme toggle ---------- */
+const themeToggle = document.getElementById('themeToggle');
+function setTheme(mode){
+  document.documentElement.classList.toggle('light', mode==='light');
+  themeToggle.textContent = mode==='light' ? '☀️' : '🌙';
+}
+setTheme('light');
+themeToggle.addEventListener('click', ()=>{
+  const isLight = document.documentElement.classList.contains('light');
+  setTheme(isLight ? 'dark' : 'light');
+});
+
+/* ---------- Mobile menu ---------- */
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+menuToggle.addEventListener('click', ()=> mobileMenu.classList.toggle('hidden'));
+document.querySelectorAll('.mob-link').forEach(a=>a.addEventListener('click', ()=>mobileMenu.classList.add('hidden')));
+
+/* ---------- Navbar bg on scroll + progress + back to top + cursor glow ---------- */
+const navbar = document.getElementById('navbar');
+const progress = document.getElementById('scrollProgress');
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  navbar.classList.toggle('glass-strong', y > 40);
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (h>0 ? (y/h)*100 : 0) + '%';
+  if(y > 500){ backToTop.style.opacity='1'; backToTop.style.pointerEvents='auto'; }
+  else { backToTop.style.opacity='0'; backToTop.style.pointerEvents='none'; }
+});
+backToTop.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+const glow = document.getElementById('cursorGlow');
+window.addEventListener('mousemove', (e)=>{
+  glow.style.left = e.clientX+'px';
+  glow.style.top = e.clientY+'px';
+});
+
+/* ---------- Reveal on scroll ---------- */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+/* ---------- Typing effect ---------- */
+const typedEl = document.getElementById('typed');
+const phrases = ['AI Image Creator', 'AI Video Creator', 'Brand Storyteller'];
+let pi=0, ci=0, deleting=false;
+function typeLoop(){
+  const word = phrases[pi];
+  typedEl.textContent = deleting ? word.slice(0, ci--) : word.slice(0, ci++);
+  if(!deleting && ci === word.length+1){ deleting = true; setTimeout(typeLoop, 1200); return; }
+  if(deleting && ci === -1){ deleting = false; pi = (pi+1)%phrases.length; ci=0; }
+  setTimeout(typeLoop, deleting ? 45 : 90);
+}
+typeLoop();
+
+/* ---------- Counters ---------- */
+const counters = document.querySelectorAll('.counter');
+const counterIO = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const el = en.target, target = +el.dataset.target;
+      let cur = 0; const step = Math.max(1, Math.round(target/40));
+      const t = setInterval(()=>{ cur += step; if(cur>=target){cur=target; clearInterval(t);} el.textContent=cur; }, 30);
+      counterIO.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+counters.forEach(c=>counterIO.observe(c));
+
+/* ---------- Data: Skills ---------- */
+const skills = [
+  ['Canva','🎨'],['Graphic Design','✏️'],['AI Image Creation','🤖'],['AI Video Creation','🎬'],
+  ['Social Media Design','📱'],['Logo Design','🔷'],['Banner Design','🖼️'],['Poster Design','📌'],
+  ['Flyer Design','📄'],['Brand Identity','✨'],['Presentation Design','📊'],['YouTube Thumbnails','▶️'],
+  ['Adobe Express','⚡'],['Figma','🧩']
+];
+document.getElementById('skillsGrid').innerHTML = skills.map(([name,icon])=>`
+  <div class="glass card-hover rounded-2xl p-5 text-center reveal in">
+    <div class="text-3xl mb-2">${icon}</div>
+    <p class="text-sm font-medium">${name}</p>
+  </div>`).join('');
+
+/* ---------- Data: Services ---------- */
+const services = [
+  ['🔷','Logo Design','Distinct, memorable marks built for scale — from favicon to billboard.'],
+  ['📱','Social Media Posts','On-brand post templates and campaigns that stop the scroll.'],
+  ['🤖','AI Image Generation','Custom AI-generated visuals tailored to your brand aesthetic.'],
+  ['🎬','AI Video Creation','Short-form AI-powered videos for reels, ads, and stories.'],
+  ['✨','Branding','Full identity systems — logo, palette, type, and guidelines.'],
+  ['🎨','Canva Templates','Reusable, editable templates your team can run with.'],
+  ['📊','Presentation Design','Pitch decks and slides that make ideas land.'],
+  ['📌','Posters','Bold, print-ready posters for events and promotions.'],
+  ['📄','Flyers','Clear, eye-catching flyers for offline and digital use.'],
+  ['▶️','YouTube Thumbnails','High-CTR thumbnails designed to earn the click.']
+];
+document.getElementById('servicesGrid').innerHTML = services.map(([icon,title,desc])=>`
+  <div class="glass card-hover rounded-2xl p-7 reveal in">
+    <div class="text-3xl mb-4">${icon}</div>
+    <h3 class="font-display text-lg font-semibold mb-2">${title}</h3>
+    <p class="text-sm" style="color:var(--text-dim);">${desc}</p>
+  </div>`).join('');
+
+/* ---------- Data: Why choose me ---------- */
+const why = [
+  ['💡','Creative Ideas','Fresh concepts tailored to your brand, never templated.'],
+  ['⚡','Fast Delivery','Quick turnarounds without compromising on quality.'],
+  ['🏆','Premium Quality','Polished, professional output every single time.'],
+  ['🤖','AI-Powered Workflow','Faster iterations using the latest AI creative tools.'],
+  ['🔁','Unlimited Revisions','We refine together until it is exactly right.'],
+  ['💬','Professional Communication','Clear updates and honest timelines, always.']
+];
+document.getElementById('whyGrid').innerHTML = why.map(([icon,title,desc])=>`
+  <div class="glass card-hover rounded-2xl p-7 reveal in">
+    <div class="text-3xl mb-4">${icon}</div>
+    <h3 class="font-display text-lg font-semibold mb-2">${title}</h3>
+    <p class="text-sm" style="color:var(--text-dim);">${desc}</p>
+  </div>`).join('');
+
+/* ---------- Data: Portfolio ---------- */
+const categories = ['All','Logos','Social Media','Posters','Flyers','AI Images','AI Videos','Branding','Presentations'];
+const projects = [
+  {title:'Nova Coffee Logo', cat:'Logos', h:220, grad:'var(--purple),var(--pink)', desc:'A warm, modern mark for an independent coffee roastery, built for signage and packaging alike.'},
+  {title:'Bloom Skincare Reel', cat:'Social Media', h:280, grad:'var(--pink),var(--orange)', desc:'A carousel + reel campaign driving engagement for a skincare launch.'},
+  {title:'Summer Fest Poster', cat:'Posters', h:320, grad:'var(--cyan),var(--blue)', desc:'Bold festival poster series across print and digital formats.'},
+  {title:'Urban Eats Flyer', cat:'Flyers', h:200, grad:'var(--orange),var(--pink)', desc:'A punchy promo flyer for a weekend restaurant menu launch.'},
+  {title:'Dreamscape AI Art', cat:'AI Images', h:300, grad:'var(--purple),var(--cyan)', desc:'Surreal AI-generated artwork for an album cover concept.'},
+  {title:'TechFlow Product Teaser', cat:'AI Videos', h:240, grad:'var(--blue),var(--purple)', desc:'A 15-second AI-powered product teaser optimized for reels.'},
+  {title:'Aria Wellness Identity', cat:'Branding', h:260, grad:'var(--cyan),var(--pink)', desc:'Complete visual identity: logo, palette, type system, and guidelines.'},
+  {title:'Growth Pitch Deck', cat:'Presentations', h:230, grad:'var(--orange),var(--blue)', desc:'Investor-ready deck design for an early-stage startup.'},
+  {title:'Lumen Fashion Logo', cat:'Logos', h:210, grad:'var(--pink),var(--purple)', desc:'A minimal, elegant wordmark for a fashion label.'},
+  {title:'Fit Studio Story Set', cat:'Social Media', h:250, grad:'var(--purple),var(--orange)', desc:'A full story-highlight icon set for a fitness studio.'},
+  {title:'Night Market Poster', cat:'Posters', h:290, grad:'var(--pink),var(--cyan)', desc:'Vibrant event poster with layered typography.'},
+  {title:'Gadget Sale Flyer', cat:'Flyers', h:210, grad:'var(--blue),var(--cyan)', desc:'High-contrast promo flyer for a weekend electronics sale.'},
+  {title:'Mystic Forest AI Series', cat:'AI Images', h:270, grad:'var(--cyan),var(--purple)', desc:'A generative art series exploring light and atmosphere.'},
+  {title:'Launch Day AI Short', cat:'AI Videos', h:220, grad:'var(--pink),var(--blue)', desc:'AI-assisted launch video edited for YouTube Shorts.'},
+  {title:'Bright Thumbnail Pack', cat:'AI Videos', h:200, grad:'var(--orange),var(--purple)', desc:'A set of high-CTR YouTube thumbnails for a tech channel.'},
+];
+
+const filterBar = document.getElementById('filterBar');
+filterBar.innerHTML = categories.map((c,i)=>`<button class="filter-btn ${i===0?'active':''} glass text-xs font-semibold px-4 py-2 rounded-full transition" data-cat="${c}">${c}</button>`).join('');
+
+const grid = document.getElementById('portfolioGrid');
+function renderProjects(cat='All', query=''){
+  const q = query.trim().toLowerCase();
+  const list = projects.filter(p => (cat==='All' || p.cat===cat) && p.title.toLowerCase().includes(q));
+  grid.innerHTML = list.map((p,idx)=>`
+    <div class="glass card-hover rounded-2xl overflow-hidden cursor-pointer reveal in" data-idx="${projects.indexOf(p)}">
+      <div style="height:${p.h}px; background:linear-gradient(135deg,${p.grad});" class="w-full flex items-end p-4">
+        <span class="text-xs font-mono glass px-2 py-1 rounded-full text-white/90">${p.cat}</span>
+      </div>
+      <div class="p-4">
+        <h4 class="font-display font-semibold">${p.title}</h4>
+      </div>
+    </div>`).join('') || `<p class="col-span-full text-center py-10" style="color:var(--text-dim);">No projects found.</p>`;
+
+  grid.querySelectorAll('[data-idx]').forEach(card=>{
+    card.addEventListener('click', ()=> openModal(projects[+card.dataset.idx]));
+  });
+}
+renderProjects();
+
+filterBar.addEventListener('click', (e)=>{
+  const btn = e.target.closest('.filter-btn'); if(!btn) return;
+  filterBar.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects(btn.dataset.cat, document.getElementById('projectSearch').value);
+});
+document.getElementById('projectSearch').addEventListener('input', (e)=>{
+  const activeCat = filterBar.querySelector('.filter-btn.active').dataset.cat;
+  renderProjects(activeCat, e.target.value);
+});
+
+/* ---------- Modal ---------- */
+const modalOverlay = document.getElementById('modalOverlay');
+const modalBody = document.getElementById('modalBody');
+function openModal(p){
+  modalBody.innerHTML = `
+    <div style="height:220px; background:linear-gradient(135deg,${p.grad});" class="w-full rounded-2xl mb-6"></div>
+    <span class="text-xs font-mono glass px-3 py-1 rounded-full">${p.cat}</span>
+    <h3 class="font-display text-2xl font-semibold mt-4 mb-3">${p.title}</h3>
+    <p class="mb-5" style="color:var(--text-dim);">${p.desc}</p>
+    <div class="flex flex-wrap gap-2">
+      ${['Canva','Photoshop','Midjourney','Figma'].map(t=>`<span class="text-xs glass px-3 py-1 rounded-full">${t}</span>`).join('')}
+    </div>`;
+  modalOverlay.classList.remove('hidden'); modalOverlay.classList.add('flex');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  modalOverlay.classList.add('hidden'); modalOverlay.classList.remove('flex');
+  document.body.style.overflow='';
+}
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', (e)=>{ if(e.target===modalOverlay) closeModal(); });
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+
+/* ---------- Testimonials ---------- */
+const testimonials = [
+  {name:'Ayesha Khan', role:'Founder, Bloom Skincare', quote:'Maryam turned our brand into something people actually recognize. The AI video content alone doubled our engagement.'},
+  {name:'Daniyal Raza', role:'Marketing Lead, Nova Coffee', quote:'Fast, professional, and endlessly creative. Every deliverable came in ahead of schedule and on-brand.'},
+  {name:'Sara Ahmed', role:'Founder, Aria Wellness', quote:'The branding package Maryam built gave us a completely new identity. Clients notice the difference immediately.'},
+];
+const testTrack = document.getElementById('testTrack');
+const testDots = document.getElementById('testDots');
+testTrack.innerHTML = testimonials.map(t=>`
+  <div class="w-full shrink-0 glass rounded-[1.75rem] p-8 sm:p-10 text-center">
+    <p class="text-lg sm:text-xl mb-6">"${t.quote}"</p>
+    <p class="font-display font-semibold">${t.name}</p>
+    <p class="text-sm" style="color:var(--text-dim);">${t.role}</p>
+  </div>`).join('');
+testDots.innerHTML = testimonials.map((_,i)=>`<button class="w-2.5 h-2.5 rounded-full ${i===0?'btn-grad':'glass'} test-dot" data-i="${i}"></button>`).join('');
+
+let testIndex = 0;
+function goToTest(i){
+  testIndex = i;
+  testTrack.style.transform = `translateX(-${i*100}%)`;
+  testDots.querySelectorAll('.test-dot').forEach((d,idx)=> d.className = `w-2.5 h-2.5 rounded-full test-dot ${idx===i?'btn-grad':'glass'}`);
+}
+testDots.addEventListener('click', (e)=>{ const b=e.target.closest('.test-dot'); if(b) goToTest(+b.dataset.i); });
+setInterval(()=> goToTest((testIndex+1)%testimonials.length), 5000);
+
+/* ---------- Contact form validation ---------- */
+const form = document.getElementById('contactForm');
+form.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  let valid = true;
+  const name = document.getElementById('cName');
+  const email = document.getElementById('cEmail');
+  const msg = document.getElementById('cMsg');
+  const setErr = (el, show) => document.querySelector(`.err[data-for="${el.id}"]`).classList.toggle('hidden', !show);
+
+  if(!name.value.trim()){ setErr(name,true); valid=false; } else setErr(name,false);
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+  if(!emailOk){ setErr(email,true); valid=false; } else setErr(email,false);
+  if(!msg.value.trim() || msg.value.trim().length<5){ setErr(msg,true); valid=false; } else setErr(msg,false);
+
+  if(valid){
+    document.getElementById('formSuccess').classList.remove('hidden');
+    form.reset();
+    setTimeout(()=>document.getElementById('formSuccess').classList.add('hidden'), 4000);
+  }
+});
+
+/* ---------- Download CV (placeholder) ---------- */
+document.getElementById('downloadCv').addEventListener('click', (e)=>{
+  e.preventDefault();
+  alert('Add your CV file link here to enable downloads.');
+});
+</script>
+
+<style>
+.social-btn{
+  width:44px; height:44px; border-radius:9999px; display:flex; align-items:center; justify-content:center;
+  font-size:.8rem; font-weight:600; border:1px solid var(--border); background:var(--surface);
+  transition:transform .2s ease, background .2s ease;
+}
+.social-btn:hover{ transform:translateY(-3px); background:linear-gradient(90deg,var(--purple),var(--pink)); color:#fff; }
+</style>
+
+</body>
+</html>
